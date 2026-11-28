@@ -297,5 +297,8 @@ if __name__ == '__main__':
     # initiate network
     net = network.PV_LSTM(args).to(args.device)
 
-    # training
-    test_3d(args, net, test_loader)
+    # testing
+    if not args.is_3D:
+        test_2d(args, net, test_loader)
+    else:
+        test_3d(args, net, test_loader)
